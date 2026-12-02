@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>__STATUS__ · __TITLE__ — CherryLanterns</title>
+    <script>
+      (() => {
+        let theme = "dark";
+        try {
+          const stored = localStorage.getItem("cherry-theme");
+          if (stored === "dark" || stored === "light") theme = stored;
+        } catch {}
+        document.documentElement.dataset.theme = theme;
+      })();
+    </script>
+    <style>
+      :root {
+        color-scheme: light;
+        --bg: #fff;
+        --ink: #242b30;
+        --muted: #626b73;
+        --accent: #6c4973;
+        --line: #e4e2e7;
+      }
+      :root:not([data-theme="light"]) {
+        color-scheme: dark;
+        --bg: #13171a;
+        --ink: #edeef0;
+        --muted: #a5adb5;
+        --accent: #e2b6d1;
+        --line: #363b42;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        min-width: 320px;
+        background: var(--bg);
+        color: var(--ink);
+        font-family:
+          "Century Gothic", CenturyGothic, "PingFang SC", "Microsoft YaHei",
+          sans-serif;
+      }
+      main {
+        display: flex;
+        flex-direction: column;
+        align-items: start;
+        justify-content: center;
+        min-height: 100svh;
+        max-width: 900px;
+        margin: auto;
+        padding: 64px 8%;
+      }
+      .brand {
+        margin: 0 0 48px;
+        font-size: 14px;
+        color: var(--muted);
+        letter-spacing: 0.08em;
+      }
+      .code {
+        margin: 0;
+        color: var(--accent);
+        font-size: clamp(80px, 18vw, 160px);
+        line-height: 1;
+        letter-spacing: -0.06em;
+      }
+      h1 {
+        margin: 28px 0 16px;
+        font-size: clamp(26px, 5vw, 40px);
+        font-weight: 500;
+      }
+      .message {
+        margin: 0;
+        color: var(--muted);
+        line-height: 1.9;
+      }
+      nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 36px;
+      }
+      a {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 48px;
+        padding: 12px 24px;
+        border: 1px solid var(--line);
+        border-radius: 30px;
+        color: inherit;
+        text-decoration: none;
+      }
+      a:first-child {
+        background: var(--ink);
+        color: var(--bg);
+      }
+      a:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 4px;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <p class="brand">CherryLanterns / 留一盏灯，等一阵风。</p>
+      <p class="code">__STATUS__</p>
+      <h1>__TITLE__</h1>
+      <p class="message">__MESSAGE__</p>
+      <nav aria-label="错误页导航">
+        <a href="/">返回首页</a>
+        <a href="/blog">浏览博客</a>
+      </nav>
+    </main>
+  </body>
+</html>

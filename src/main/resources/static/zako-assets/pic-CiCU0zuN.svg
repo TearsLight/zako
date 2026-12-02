@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" fill="none">
+  <defs>
+    <linearGradient id="background" x2="800" y2="500" gradientUnits="userSpaceOnUse"><stop stop-color="#293e31"/><stop offset="1" stop-color="#16251e"/></linearGradient>
+    <radialGradient id="light"><stop stop-color="#8aa87a" stop-opacity=".32"/><stop offset="1" stop-color="#8aa87a" stop-opacity="0"/></radialGradient>
+  </defs>
+  <path fill="url(#background)" d="M0 0h800v500H0z"/>
+  <ellipse cx="440" cy="220" rx="350" ry="280" fill="url(#light)"/>
+  <g transform="translate(400 250) rotate(-28)" stroke="#cdddbe" stroke-opacity=".68" stroke-width="1.5">
+    <ellipse rx="144" ry="182"/>
+    <ellipse rx="150" ry="175" transform="rotate(11)"/>
+    <ellipse rx="156" ry="168" transform="rotate(22)"/>
+    <ellipse rx="162" ry="161" transform="rotate(33)"/>
+    <ellipse rx="168" ry="154" transform="rotate(44)"/>
+    <ellipse rx="174" ry="147" transform="rotate(55)"/>
+    <ellipse rx="180" ry="140" transform="rotate(66)"/>
+    <ellipse rx="186" ry="133" transform="rotate(77)"/>
+    <ellipse rx="192" ry="126" transform="rotate(88)"/>
+    <ellipse rx="198" ry="119" transform="rotate(99)"/>
+    <ellipse rx="204" ry="112" transform="rotate(110)"/>
+    <ellipse rx="210" ry="105" transform="rotate(121)"/>
+  </g>
+</svg>

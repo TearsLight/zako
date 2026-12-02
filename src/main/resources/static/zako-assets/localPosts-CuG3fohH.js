@@ -1,0 +1,44 @@
+import{p as g,d as c,e as u,f as d}from"./index-DCOOebzj.js";const m=`---
+title: Hello, World!
+date: 2026-11-27T08:00:00+08:00
+demo: true
+tag: "随笔"
+picture: ./{blog}/pic.png
+---
+
+## Markdown - HTML
+
+**后端**
+
+- Spring Boot
+- PostgreSQL
+
+**前端**
+
+- Linear 克制玻璃层级
+- Still / Form 滚动节奏
+- Osmo 微交互
+- Pier Gorelli 性能策略
+- WebGL 液态玻璃
+
+\`\`\`java
+package com.imzako.zako;
+
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+@RestController
+@RequestMapping("/api")
+public class Hello {
+
+    @GetMapping("hello")
+    public String SayHello(){
+        return "Hello, SpringBoot!";
+    }
+
+}
+\`\`\`
+
+## None
+`,b="/zako-assets/pic-DWxyRswq.png",w=Object.assign({"../content/Hello-World.md":m}),f=Object.assign({"../content/Hello-World/pic.png":b});let a;function M(){if(a)return a;const r=Object.entries(w).map(([t,n])=>{const{metadata:e,body:l}=g(n),o=t.split("/").pop().replace(/\.md$/,""),s=typeof e.slug=="string"?e.slug:o;if(!s||/[/?#]/.test(s))throw new Error(`${o}.md 的 slug 不能包含 /、? 或 #。`);const p=typeof e.title=="string"?e.title:o,i=e.date??e.publishedAt??"1970-01-01T00:00:00Z";if(typeof i!="string"||Number.isNaN(Date.parse(i)))throw new Error(`${o}.md 需要有效的 date 或 publishedAt。`);return{id:s,slug:s,title:p,content:l,excerpt:typeof e.excerpt=="string"?e.excerpt:"",tags:d({...e,content:n}),publishedAt:i,readingMinutes:Math.max(1,Math.ceil(l.length/400)),picture:c(u(e),o,f),...typeof e.coverUrl=="string"?{coverUrl:e.coverUrl}:{},demo:e.demo===!0}}).sort((t,n)=>Date.parse(n.publishedAt)-Date.parse(t.publishedAt)||t.slug.localeCompare(n.slug));if(new Set(r.map(t=>t.slug)).size!==r.length)throw new Error("Markdown 文章的 slug 不能重复。");return a=r,r}export{M as getLocalPosts};

@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#13171a" />
+    <script>
+      (() => {
+        let theme = "dark";
+        try {
+          const stored = localStorage.getItem("cherry-theme");
+          if (stored === "light" || stored === "dark") theme = stored;
+        } catch {}
+        document.documentElement.dataset.theme = theme;
+        document.querySelector('meta[name="theme-color"]').content =
+          theme === "dark" ? "#13171a" : "#ffffff";
+      })();
+    </script>
+    <meta
+      name="description"
+      content="个人空间、博客"
+    />
+    <link rel="icon" type="image/svg+xml" href="/mark.svg" />
+    <link
+      rel="preload"
+      href="/fonts/dm-sans-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <title>CherryLanterns</title>
+    <script type="module" crossorigin src="/zako-assets/index-CwOknzwG.js"></script>
+    <link rel="stylesheet" crossorigin href="/zako-assets/index-8W6W6eB-.css">
+  </head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>
