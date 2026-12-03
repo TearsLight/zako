@@ -29,8 +29,8 @@ public class SiteErrorController implements ErrorController {
             case 405 -> "这个地址不支持当前请求方式";
             default -> status >= 500 ? "页面暂时遇到了一点问题" : "请求暂时无法完成";
         };
-        String message = status == 404 ? "这个地址可能已经搬走，或者还没有写下故事。"
-                : "请稍后重试，也可以先回到首页继续浏览。";
+        String message = status == 404 ? "未找到页面"
+                : "此页面不存在";
 
         String accept = request.getHeader("Accept");
         Object originalUri = request.getAttribute(RequestDispatcher.ERROR_REQUEST_URI);

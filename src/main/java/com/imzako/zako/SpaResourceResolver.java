@@ -13,7 +13,7 @@ import java.util.Set;
 final class SpaResourceResolver extends PathResourceResolver {
 
     private static final Set<String> SERVER_PATHS = Set.of(
-            "api", "actuator", "Cia", "error", "static", "assets", "zako-assets", "fonts"
+            "api", "temp", "vendor", "actuator", "Cia", "error", "static", "assets", "zako-assets", "fonts"
     );
 
     @Override

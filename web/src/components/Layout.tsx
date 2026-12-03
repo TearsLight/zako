@@ -15,6 +15,8 @@ export default function Layout() {
   const page =
     path === "/"
       ? "home"
+      : path === "/blog-admin"
+        ? "admin"
       : path === "/about"
         ? "about"
         : path === "/blog"
@@ -72,7 +74,7 @@ export default function Layout() {
       ? inJournal
         ? "journal"
         : "home"
-      : page === "error"
+      : page === "error" || page === "admin"
         ? ""
         : page === "about"
           ? "about"
@@ -85,46 +87,48 @@ export default function Layout() {
       <SiteLink className="skip-link" href="#main">
         跳转到正文
       </SiteLink>
-      <header className="site-header">
-        <SiteLink
-          className="site-brand"
-          href="/"
-          aria-label="CherryLanterns 首页"
-        >
-          <span className="brand-flower" aria-hidden="true">
-            <Asterisk size={30} strokeWidth={1.25} />
-          </span>
-        </SiteLink>
-        <nav className="main-nav" aria-label="主导航">
-          {[
-            { id: "home", label: "首页", href: "/" },
-            { id: "journal", label: "博客", href: "/blog" },
-            { id: "about", label: "关于", href: "/about" },
-          ].map((item) => (
-            <SiteLink
-              key={item.id}
-              href={item.href}
-              className={active === item.id ? "active" : ""}
-              aria-current={active === item.id ? "page" : undefined}
-            >
-              {item.label}
-            </SiteLink>
-          ))}
-        </nav>
-        <button
-          className="theme-toggle"
-          type="button"
-          role="switch"
-          aria-checked={theme === "dark"}
-          aria-label="夜间模式"
-          onClick={toggleTheme}
-          title={theme === "dark" ? "切换至日间模式" : "切换至夜间模式"}
-        >
-          <Sun size={16} aria-hidden="true" />
-          <Moon size={15} aria-hidden="true" />
-          <span className="theme-toggle-thumb" aria-hidden="true" />
-        </button>
-      </header>
+      {page !== "article" && (
+        <header className="site-header">
+          <SiteLink
+            className="site-brand"
+            href="/"
+            aria-label="CherryLanterns 首页"
+          >
+            <span className="brand-flower" aria-hidden="true">
+              <Asterisk size={30} strokeWidth={1.25} />
+            </span>
+          </SiteLink>
+          <nav className="main-nav" aria-label="主导航">
+            {[
+              { id: "home", label: "首页", href: "/" },
+              { id: "journal", label: "博客", href: "/blog" },
+              { id: "about", label: "关于", href: "/about" },
+            ].map((item) => (
+              <SiteLink
+                key={item.id}
+                href={item.href}
+                className={active === item.id ? "active" : ""}
+                aria-current={active === item.id ? "page" : undefined}
+              >
+                {item.label}
+              </SiteLink>
+            ))}
+          </nav>
+          <button
+            className="theme-toggle"
+            type="button"
+            role="switch"
+            aria-checked={theme === "dark"}
+            aria-label="夜间模式"
+            onClick={toggleTheme}
+            title={theme === "dark" ? "切换至日间模式" : "切换至夜间模式"}
+          >
+            <Sun size={16} aria-hidden="true" />
+            <Moon size={15} aria-hidden="true" />
+            <span className="theme-toggle-thumb" aria-hidden="true" />
+          </button>
+        </header>
+      )}
       {page === "blog" && (
         <div className="reading-progress" aria-hidden="true" />
       )}
@@ -136,7 +140,7 @@ export default function Layout() {
           <Outlet />
         </div>
       </main>
-      <SiteFooter />
+      {page !== "admin" && <SiteFooter />}
       <AmbientEffects />
       {scrolled && (
         <SiteLink

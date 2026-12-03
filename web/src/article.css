@@ -1,7 +1,7 @@
 /* Full-width article: three shares for prose, one share for reading tools. */
 .article-reading-grid {
-  --article-sticky-top: 112px;
-  --article-anchor-offset: 120px;
+  --article-sticky-top: 24px;
+  --article-anchor-offset: 32px;
   display: grid;
   grid-template-columns: minmax(0, 3fr) minmax(0, 1fr);
   align-items: start;
@@ -430,10 +430,10 @@ html.article-menu-open {
 }
 @media (max-width: 760px) {
   .article-reading-grid {
-    --article-sticky-top: 150px;
-    --article-anchor-offset: 162px;
+    --article-sticky-top: 16px;
+    --article-anchor-offset: 24px;
     gap: 18px;
-    padding: 158px 16px 48px;
+    padding: var(--article-sticky-top) 16px 48px;
   }
   .article-column {
     padding: 24px 20px;

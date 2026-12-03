@@ -123,7 +123,7 @@ const baseUrl = (import.meta.env?.VITE_API_BASE_URL || "/api").replace(
   /\/$/,
   "",
 );
-export const isDemoMode = import.meta.env?.VITE_BLOG_DEMO !== "false";
+export const isDemoMode = import.meta.env?.VITE_BLOG_DEMO === "true";
 
 async function request(path: string, init: RequestInit = {}) {
   const timeout = AbortSignal.timeout(12_000);

@@ -1,4 +1,6 @@
 HELP.md
+.local/
+.codex-remote-attachments/
 target/
 .mvn/wrapper/maven-wrapper.jar
 !**/src/main/**/target/

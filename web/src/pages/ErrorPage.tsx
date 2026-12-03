@@ -29,8 +29,8 @@ export default function ErrorPage({ status }: { status?: number }) {
         <h1 id="error-title">{title}</h1>
         <p className="error-description">
           {code === 404
-            ? "这个地址可能已经搬走，或者还没有写下故事。"
-            : "请稍后重试，也可以先回到首页继续浏览。"}
+            ? "不存在的地方"
+            : "请换个关键词重试"}
         </p>
         <div className="error-actions">
           <SiteLink className="primary-button" href="/">

@@ -1,4 +1,4 @@
-# 网站
+# 前端
 
 React 19 + TypeScript + Vite，Lenis 平滑滚动，CSS 毛玻璃内容面板。字体随项目提供，页面无需外部字体服务。
 
@@ -10,7 +10,7 @@ npm.cmd install
 npm.cmd run dev
 ```
 
-打开 `http://127.0.0.1:5173`。默认使用一篇本地示例文章
+打开 `http://127.0.0.1:5173`。默认连接 Spring Boot 博客 API；后端初始化与图片上传说明见项目根目录的 [README](../README.md)。设置 `VITE_BLOG_DEMO=true` 可使用本地 Markdown 示例。
 
 - `/`：首页，向下滚动进入铺满整个横屏的“最新十篇”索引。
 - `/blog`：完整博客归档，每页二十篇；底部页码支持 `1, 2, …, n-1, n`，并显示 `当前页/总页数`。标签、搜索和页码都写入地址栏。
@@ -20,7 +20,7 @@ npm.cmd run dev
 
 ## 编写 Markdown 与自动标签
 
-默认的本地模式自动读取 `src/content/*.md`。新增 Markdown 文件后，文章及其标签会自动出现在博客列表；生产环境需执行一次 `npm.cmd run build`。
+显式启用的本地模式自动读取 `src/content/*.md`。新增 Markdown 文件后，文章及其标签会自动出现在本地模式的博客列表；生产环境需执行一次 `npm.cmd run build`。API 模式的文章和图片保存在 PostgreSQL 中，通过后端接口写入。
 
 例如新增 `src/content/my-first-post.md`：
 
@@ -79,8 +79,10 @@ API_PROXY_TARGET=http://127.0.0.1:8080
 | GET | `/api/posts?page=1&pageSize=6&tag=编程&q=关键词` | 文章列表，`tag` 和 `q` 可选 |
 | GET | `/api/tags` | 所有文章的完整标签索引，例如 `["编程", "开发", "旅行"]` |
 | GET | `/api/posts/{slug}` | 文章详情 |
-| POST | `/api/posts` | 新增文章，已预留 `createPost()` |
-| PATCH | `/api/posts/{slug}` | 更新文章，已预留 `updatePost()` |
+| POST | `/api/posts` | 新增文章，写入需携带 `X-Blog-Admin-Key` 管理请求头 |
+| PATCH | `/api/posts/{slug}` | 部分更新文章，写入需携带管理请求头 |
+| POST | `/api/posts/{slug}/images` | 上传图片，multipart 的 `file` 字段，需携带管理请求头 |
+| GET | `/api/images/{id}` | 读取数据库中的图片 |
 
 列表响应示例：
 
@@ -106,7 +108,7 @@ API_PROXY_TARGET=http://127.0.0.1:8080
 
 `tags` 为任意非空字符串组成的数组，没有固定分类限制。兼容旧接口的 `tag` 字符串／数组，以及旧的 `category` 字符串（无标签时作为单个标签）。`coverUrl` 可省略，省略时显示内置图形。日期应为包含时区的 ISO 8601 时间。
 
-后端应在导入、创建和更新 Markdown 时解析其页首标签，保存到文章记录，并同步更新 `/api/tags`；该接口必须汇总全部文章，不能只汇总当前页。筛选 `tag=编程` 应匹配 `tags` 包含“编程”的文章。前端写方法会提取 Markdown 页首标签并以规范化的 `tags` 数组提交；本次仍只预留后端文章与标签 API。
+后端创建和更新 Markdown 时解析其页首标签，保存到文章记录，`/api/tags` 汇总全部文章，不受分页和筛选影响。筛选 `tag=编程` 匹配 `tags` 包含“编程”的文章。前端写方法会提取 Markdown 页首标签并以规范化的 `tags` 数组提交；公开页面尚无管理入口，发布和上传应使用携带管理请求头的 API 客户端，管理密钥不得写入前端构建产物。
 
 详情在列表项的字段上增加正文：
 
@@ -130,24 +132,3 @@ API_PROXY_TARGET=http://127.0.0.1:8080
 - 尊重系统的 `prefers-reduced-motion`，关闭持续动画和位移。
 - 不支持背景模糊的浏览器使用更实的深色面板作为回退。
 - 文章作为完整页面阅读，Markdown 解析代码仅在进入文章页时加载。
-
-## 验证
-
-```powershell
-npm test
-npm run build
-```
-
-```powershell
-# 终端一：确保未设置 VITE_BLOG_DEMO=false
-npm run dev
-
-# 终端二
-$env:VITE_BLOG_DEMO='false'
-npm run dev -- --port 5174
-
-# 终端三
-npm run test:browser
-npm run test:motion
-npm run test:markdown
-```

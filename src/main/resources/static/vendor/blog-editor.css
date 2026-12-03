@@ -1,0 +1,129 @@
+:root {
+  --ink: #eeeeda;
+  --muted: #a2aa9b;
+  --accent: #d6ecb9;
+  --line: rgba(233, 237, 223, 0.12);
+  --surface: #131b17;
+  color-scheme: dark;
+}
+:root[data-theme="light"] {
+  --surface: #f3f5ef;
+  color-scheme: light;
+}
+* {
+  box-sizing: border-box;
+}
+html,
+body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: var(--surface);
+  color: var(--ink);
+}
+#editor.editormd {
+  margin: 0;
+  border: 0;
+  background: var(--surface);
+}
+#editor .editormd-toolbar {
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+}
+#editor .editormd-menu {
+  padding: 6px;
+}
+#editor .editormd-menu > li {
+  margin: 0;
+}
+#editor .editormd-menu > li > a {
+  color: var(--muted);
+  border: 0;
+  border-radius: 7px;
+  min-width: 36px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+#editor .editormd-menu > li > a:hover,
+#editor .editormd-menu > li > a:focus-visible {
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+  color: var(--accent);
+  outline: 1px solid var(--accent);
+}
+#editor .editormd-menu .divider {
+  border-color: var(--line);
+  margin: 10px 5px;
+}
+#editor .CodeMirror {
+  background: var(--surface);
+  color: var(--ink);
+  font:
+    15px/1.8 "Cascadia Code",
+    Consolas,
+    "Microsoft YaHei",
+    monospace;
+}
+#editor .CodeMirror-gutters {
+  background: var(--surface);
+  border-right: 1px solid var(--line);
+}
+#editor .CodeMirror-linenumber {
+  color: var(--muted);
+  opacity: 0.7;
+}
+#editor .CodeMirror-cursor {
+  border-left-color: var(--accent);
+}
+#editor .CodeMirror-selected {
+  background: color-mix(in srgb, var(--accent) 18%, transparent) !important;
+}
+#editor .CodeMirror-activeline-background {
+  background: color-mix(in srgb, var(--accent) 4%, transparent);
+}
+#editor .cm-header,
+#editor .cm-link {
+  color: var(--accent);
+}
+#editor .cm-string,
+#editor .cm-string-2,
+#editor .cm-tag {
+  color: #b8cbad;
+}
+#editor .cm-comment,
+#editor .cm-quote {
+  color: var(--muted);
+}
+#editor .cm-url,
+#editor .cm-variable-2 {
+  color: #8cbfba;
+}
+:root[data-theme="light"] #editor .cm-string,
+:root[data-theme="light"] #editor .cm-string-2,
+:root[data-theme="light"] #editor .cm-tag {
+  color: #49653f;
+}
+:root[data-theme="light"] #editor .cm-url,
+:root[data-theme="light"] #editor .cm-variable-2 {
+  color: #286761;
+}
+#editor .CodeMirror-placeholder {
+  color: var(--muted);
+}
+#editor .editormd-preview {
+  display: none !important;
+}
+#editor .CodeMirror {
+  width: 100% !important;
+}
+.is-disabled .editormd-toolbar {
+  opacity: 0.5;
+  pointer-events: none;
+}
+@media (max-width: 600px) {
+  #editor .editormd-menu > li > a {
+    min-width: 35px;
+    height: 44px;
+  }
+}

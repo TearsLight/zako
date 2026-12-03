@@ -54,6 +54,10 @@ const router = createBrowserRouter([
       { index: true, Component: HomePage, loader: loadHome },
       { path: "error", Component: ErrorPage },
       {
+        path: "blog-admin",
+        lazy: async () => ({ Component: (await import("./pages/BlogAdminPage")).default }),
+      },
+      {
         path: "about",
         lazy: async () => ({
           Component: (await import("./pages/AboutPage")).default,
